@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanya Sinha | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a final-year Computer Engineering student. It lists skills, projects, internships, education and certifications, with email and phone contact links. Clean single-page layout with light and dark themes, similar to a developer resume site.">
+<style>
+:root{
+  --bg:#f7f8fb; --surface:#ffffff; --text:#1c2333; --muted:#5b6478; --line:#e2e6ee;
+  --accent:#2f5bea; --accent-soft:#e8eefd; --accent-text:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1420; --surface:#171e2e; --text:#e8ecf5; --muted:#9aa5bd; --line:#27304a;
+    --accent:#7d9bff; --accent-soft:#1e2a4d; --accent-text:#0f1420; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --surface:#171e2e; --text:#e8ecf5; --muted:#9aa5bd; --line:#27304a;
+  --accent:#7d9bff; --accent-soft:#1e2a4d; --accent-text:#0f1420; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:18px 0}
+nav .brand{font-weight:700}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;font-size:.95rem}
+nav ul a{color:var(--muted)}
+nav ul a:hover{color:var(--accent);text-decoration:none}
+.hero{padding:48px 0 36px}
+.hero .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:.85rem;font-weight:600;padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:14px 0 8px}
+.hero p{color:var(--muted);max-width:640px;font-size:1.08rem;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:600;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-text)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{text-decoration:none;opacity:.9}
+section{padding:34px 0}
+h2{font-size:1.5rem;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 2px;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.card p{margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--accent-soft);color:var(--accent);font-size:.85rem;font-weight:600;padding:3px 11px;border-radius:999px}
+.skill-row{margin-bottom:16px}
+.skill-row h3{font-size:.95rem;color:var(--muted);margin:0 0 4px;font-weight:600}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:20px}
+.item{position:relative;margin-bottom:20px}
+.item::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.item h3{margin:0;font-size:1.05rem}
+.item ul{margin:6px 0 0;padding-left:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.85rem}
+.contact{text-align:center}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 18px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 0 36px;border-top:1px solid var(--line);margin-top:20px}
+.toggle{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">Sanya Sinha</span>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="toggle" id="theme" type="button">Theme</button></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <span class="tag">Open to software development roles</span>
+    <h1>Hi, I’m Sanya Sinha.</h1>
+    <p>Final-year B.Tech Computer Engineering student who enjoys building things with Python, Java and the web, and solving problems with data structures and algorithms.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View my projects</a>
+      <a class="btn ghost" href="mailto:sanyasinha2005@gmail.com">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8.81</b><span>B.Tech CGPA</span></div>
+      <div class="stat"><b>85%</b><span>Diploma</span></div>
+      <div class="stat"><b>3</b><span>Internships &amp; trainings</span></div>
+      <div class="stat"><b>60</b><span>WPM typing speed</span></div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I’m a Computer Engineering student at Darbhanga College of Engineering with a strong base in DSA, OOPs, DBMS and computer networks. I practise problems on LeetCode, and I’ve learned by doing: a web development internship, Python training, a government internship, and two projects of my own. I’m looking for a software development role where I can contribute and keep learning.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-row"><h3>Programming languages</h3><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span></div></div>
+    <div class="skill-row"><h3>Web</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
+    <div class="skill-row"><h3>Core computer science</h3><div class="chips"><span class="chip">Data Structures &amp; Algorithms</span><span class="chip">OOPs</span><span class="chip">DBMS</span><span class="chip">Computer Networks</span><span class="chip">Theory of Computation</span><span class="chip">Compiler Design</span></div></div>
+    <div class="skill-row"><h3>Tools</h3><div class="chips"><span class="chip">VS Code</span><span class="chip">Android Studio</span><span class="chip">MS Excel</span><span class="chip">MS Word</span></div></div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Personal AI Assistant</h3>
+        <p class="meta">Python · VS Code</p>
+        <p>A personal assistant built in Python that responds to the user’s commands.</p>
+        <div class="chips"><span class="chip">Python</span></div>
+      </div>
+      <div class="card">
+        <h3>Language Translator App</h3>
+        <p class="meta">Java · Android Studio</p>
+        <p>An Android app that translates text between languages.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Android</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience &amp; training</h2>
+    <div class="timeline">
+      <div class="item"><h3>Web Development Intern</h3><p class="meta">Internshala · 2 months</p></div>
+      <div class="item"><h3>Intern</h3><p class="meta">Department of Science, Technology and Technical Education, Government of Bihar · 1 month</p></div>
+      <div class="item"><h3>Python Programming Training</h3><p class="meta">NIELIT Extension Centre (EC), Muzaffarpur · 1 month</p></div>
+      <div class="item"><h3>Data Operator</h3><p class="meta">Motherson Company, Pune · 6 months</p>
+        <ul><li>Handled data entry and data management accurately and efficiently</li><li>Maintained records and updated information in company systems</li><li>Used MS Office tools (Excel, Word) for daily operations</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; certifications</h2>
+    <div class="grid">
+      <div class="card"><h3>B.Tech, Computer Engineering</h3><p class="meta">Darbhanga College of Engineering · 2024 – 2027</p><p>CGPA: 8.81</p></div>
+      <div class="card"><h3>Diploma, Computer Engineering</h3><p class="meta">MSBTE Board</p><p>Percentage: 85%</p></div>
+      <div class="card"><h3>IoT Certification</h3><p class="meta">IIT Roorkee · held at college</p></div>
+      <div class="card"><h3>Web Development Certificate</h3><p class="meta">Certification</p></div>
+      <div class="card"><h3>Runner-Up, Paper Presentation</h3><p class="meta">College level</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>I’m open to campus placement and entry-level software opportunities. The best way to reach me is by email or phone.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:sanyasinha2005@gmail.com">sanyasinha2005@gmail.com</a>
+      <a class="btn ghost" href="tel:+918797553916">8797553916</a>
+    </div>
+  </section>
+
+  <footer>© Sanya Sinha</footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(dark?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+  });
+})();
+</script>
+</body>
+</html>
